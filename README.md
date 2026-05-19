@@ -4,8 +4,9 @@ Produces `event-outcomes` to Kafka via a transactional outbox.
 
 ## 1. Start infra (Kafka + Postgres + RocketMQ)
 
-Kafka and Postgres are reused from the sibling service. RocketMQ is in this
-project's compose file.
+Kafka and Postgres are in this docker compose file. 
+Postgres DB is used to store `event_outcomes` and `bet_settlement_outbox`.
+RocketMQ is in sibling's project's compose file.
 
 ```bash
 # In sibling project — starts Kafka + Postgres
@@ -19,8 +20,8 @@ docker compose up -d
 
 ## 2. Run event-outcome-service
 
-This service consumes the `event-outcomes` Kafka topic that
-`event-outcome-service` produces, so start it first:
+This service produces the `event-outcomes` Kafka topic that
+so start it first:
 
 ```bash
 cd ../event-outcome-service
